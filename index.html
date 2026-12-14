@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a39">
+<meta name="description" content="一封写给宣的冬日来信。愿每个冬天，都有温柔如期而至。">
+<title>给宣的一封冬日来信 ❄</title>
+<style>
+:root{--pink:#ff9fbe;--rose:#f47fa8;--cream:#fffaf2;--ink:#51445a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#fff;background:radial-gradient(ellipse at 12% 20%,#46517d88,transparent 34%),radial-gradient(ellipse at 90% 80%,#b66b9b55,transparent 35%),linear-gradient(155deg,#0c1431,#20264c 54%,#5c4c72)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.glow{position:fixed;width:42vmax;height:42vmax;border-radius:50%;filter:blur(85px);opacity:.22;pointer-events:none}
+.glow.one{background:#91a9ff;top:-24vmax;left:-15vmax}.glow.two{background:#ff8db9;right:-20vmax;bottom:-25vmax}
+main{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:64px 18px 90px}
+.scene{width:min(460px,100%);text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:#d9dafa;margin-bottom:18px}
+h1{font-family:"Songti SC","STSong",serif;font-weight:500;font-size:clamp(34px,9vw,54px);line-height:1.25;margin:0 0 12px;text-shadow:0 5px 28px #a8b5ff55}
+.sub{font-size:14px;letter-spacing:.16em;color:#d8d9ec;margin:0 0 30px}
+.panel{position:relative;background:linear-gradient(145deg,#fffefa,#fff4f1);color:var(--ink);border:1px solid #ffffffa8;border-radius:26px;padding:28px 25px 25px;box-shadow:0 28px 90px #05091e88,0 1px #fff inset;overflow:hidden}
+.panel:before{content:"✦";position:absolute;right:20px;top:9px;font-size:38px;color:#f4c5d4;opacity:.7}
+.stamp{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#ffe0e9,#fff1f4);font-size:27px;box-shadow:0 7px 18px #eaa5bd45;margin-bottom:15px}
+.panel h2{font-family:"Songti SC","STSong",serif;font-size:24px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:14px;line-height:1.9;color:#796d7b;margin:0 0 20px}
+button{font:inherit;cursor:pointer;border:0}
+.primary{width:100%;padding:14px 18px;border-radius:14px;color:#fff;font-weight:650;letter-spacing:.16em;background:linear-gradient(110deg,#f8a6c0,#e978a2);box-shadow:0 9px 22px #e978a255;transition:.2s}
+.primary:active{transform:scale(.985)}
+.secondary{padding:10px 14px;border-radius:99px;background:#f9e9ef;color:#a65e7b;font-size:13px}
+.letter{display:none;text-align:left;padding:30px 25px 25px}
+.letter.show{display:block;animation:rise .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.letter .tag{font-size:10px;letter-spacing:.36em;color:#d27c9b;margin-bottom:18px}
+.letter h2{font-size:25px;margin-bottom:16px}
+.letter .copy{font-family:"Songti SC","STSong",serif;font-size:16px;line-height:2.15;color:#5b4c5d}
+.copy p{margin:0 0 9px;color:inherit}
+.copy .warm{color:#b65e7f;font-weight:600}
+.signature{text-align:right;color:#8b7785!important;font-size:14px!important;margin-top:20px!important}
+.date{text-align:right;color:#b6a2ad!important;font-size:11px!important;letter-spacing:.16em}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1}
+.hidden{display:none!important}
+.footer{position:fixed;z-index:3;bottom:19px;left:0;right:0;text-align:center;color:#d7d8e8a8;font-size:11px;letter-spacing:.2em;pointer-events:none}
+.music{position:fixed;z-index:4;top:18px;right:18px;border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:99px;padding:9px 13px;font-size:12px;backdrop-filter:blur(10px)}
+.pixels{position:fixed;z-index:2;pointer-events:none;font-size:clamp(22px,5vw,42px);filter:drop-shadow(0 8px 10px #05091e66);animation:float 6s ease-in-out infinite}
+.p1{left:7%;top:19%}.p2{right:8%;top:27%;animation-delay:1s}.p3{left:13%;bottom:17%;animation-delay:2s}.p4{right:12%;bottom:14%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-12px) rotate(7deg)}}
+.toast{min-height:25px;text-align:center;color:#a4778b;font-size:12px;margin-top:13px}
+@media(max-width:390px){.panel{padding:24px 19px}.letter{padding:25px 20px}.letter .copy{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<canvas id="snow"></canvas>
+<div class="pixels p1">🐈</div><div class="pixels p2">♡</div><div class="pixels p3">❄</div><div class="pixels p4">🐾</div>
+<button class="music" id="soundBtn" aria-label="切换背景音乐">♫ 音乐：关</button>
+<audio id="bgMusic" loop preload="auto">
+<!-- =========把你的音乐文件上传到github，替换下面src为音乐的公网地址========= -->
+<source src="bg.mp3" type="audio/mpeg">
+
+<main>
+  <section class="scene">
+    <div class="eyebrow">A LITTLE WINTER SURPRISE</div>
+    <h1>给宣的冬日来信</h1>
+    <p class="sub">雪落下的时候，记得收下一点温柔。</p>
+    <section class="panel" id="invite">
+      <div class="stamp">✉️</div>
+      <h2>叮咚，宣有一封信</h2>
+      <p>这是一封藏在冬天里的小小心意。<br>准备好打开了吗？</p>
+      <button class="primary" id="openBtn">拆开这封信　♡</button>
+    </section>
+    <section class="panel letter" id="letter" aria-live="polite">
+      <div class="tag">❄ WINTER LETTER · TO XUAN</div>
+      <h2>亲爱的宣：</h2>
+      <div class="copy" id="letterCopy">
+        <p>当第一片雪花落下，冬天就有了形状。</p>
+        <p>想把这份冬日的小惊喜，悄悄送到你手上。</p>
+        <p>愿你在忙碌的日子里，也能记得好好吃饭、早点休息；</p>
+        <p>愿冷风吹过的时候，有热饮、有暖灯，也有人惦记；</p>
+        <p>愿你喜欢的事情都有回音，期待的日子都不遥远。</p>
+        <p class="warm">愿这个冬天，温柔与好运都偏爱你。</p>
+        <p class="signature">—— 写给宣的人</p>
+        <p class="date">❄ 冬日限定 · 一封小小的心意</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="wishBtn">再收一份祝福 ✨</button>
+        <button class="secondary" id="snowBtn">让雪下大一点 ❄</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+  </section>
+</main>
+<div class="footer" id="footer">轻触屏幕，让雪花多一点点</div>
+<script>
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');
+ const bgMusic = document.getElementById('bgMusic');
+ let musicPlay = false;
+ let w=0,h=0,dpr=1,flakes=[],boost=0,last=0,t=0;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(150,Math.max(55,Math.round(w*h/9000)))},()=>flake(rand(-h,h)));}
+ function flake(y){return{x:rand(0,w),y,r:rand(.7,2.5),v:rand(15,48),s:rand(5,18),p:rand(0,6.28),a:rand(.3,.85)}}
+ function draw(now){if(!last)last=now;let dt=Math.min((now-last)/1000,.05);last=now;t+=dt;ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=(f.v+boost*30)*dt;f.x+=(Math.sin(t*.8+f.p)*f.s+Math.sin(t*.25)*8)*dt;if(f.y>h+5){f.y=-5;f.x=rand(0,w)}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${f.a})`;ctx.fill()}boost=Math.max(0,boost-dt*.8);requestAnimationFrame(draw)}
+ function burst(x,y){for(let i=0;i<(reduced?8:22);i++){let f=flake(y+rand(-12,12));f.x=x+rand(-15,15);f.v=rand(45,100);flakes.push(f)}boost=1}
+ addEventListener('resize',resize,{passive:true});resize();if(!reduced)requestAnimationFrame(draw);else{ctx.fillStyle='#ffffff99';}
+ document.addEventListener('pointerdown',e=>{
+   if(!reduced)burst(e.clientX,e.clientY);
+   if(!musicPlay){
+     bgMusic.volume = 0.6;
+     bgMusic.play().catch(()=>{});
+     musicPlay=true;
+     document.getElementById('soundBtn').textContent='♫ 音乐：开';
+   }
+ },{passive:true});
+
+ let sound=true,audio;
+ function chime(){if(!sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();[659.25,783.99,987.77].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audio.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.045,audio.currentTime+i*.13+.03);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.13+.55);o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+i*.13);o.stop(audio.currentTime+i*.13+.6)})}catch(e){}}
+
+ document.getElementById('soundBtn').onclick=()=>{
+   if(musicPlay){
+     bgMusic.pause();
+     musicPlay=false;
+     document.getElementById('soundBtn').textContent='♫ 音乐：关';
+   }else{
+     bgMusic.play().catch(()=>{});
+     musicPlay=true;
+     document.getElementById('soundBtn').textContent='♫ 音乐：开';
+   }
+   chime()
+ };
+
+ const invite=document.getElementById('invite'),letter=document.getElementById('letter'),footer=document.getElementById('footer');
+ document.getElementById('openBtn').onclick=()=>{
+   invite.classList.add('hidden');
+   letter.classList.add('show');
+   footer.textContent='这份冬日心意，只送给宣 ♡';
+   chime();
+   if(!musicPlay){
+     bgMusic.volume=0.6;
+     bgMusic.play().catch(()=>{});
+     musicPlay=true;
+     document.getElementById('soundBtn').textContent='♫ 音乐：开';
+   }
+   if(!reduced)burst(w/2,h/2)
+ };
+ const wishes=['今天也要记得给自己一点奖励。','愿你的烦恼像雪花一样，落地就融化。','愿每一次出发，都遇见好天气。','愿你被认真对待，也被温柔惦记。','愿接下来的日子，惊喜比计划多一点。'];
+ let wi=0;document.getElementById('wishBtn').onclick=()=>{wi=(wi+1)%wishes.length;document.getElementById('toast').textContent='✧ '+wishes[wi];chime()};
+ document.getElementById('snowBtn').onclick=()=>{boost=2;document.getElementById('toast').textContent='雪花加大啦，接住今天的小幸运！';chime()};
+
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){
+     if(musicPlay) bgMusic.pause();
+   }else{
+     if(musicPlay) bgMusic.play().catch(()=>{});
+   }
+ })
+})();
+</script>
+</body>
+</html>
